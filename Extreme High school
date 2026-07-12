@@ -1,0 +1,423 @@
+# Create the complete, production-ready HTML file
+final_html = '''<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extreme High School</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #e5ddd5;
+            min-height: 100vh;
+        }
+        header {
+            background: #075e54;
+            color: white;
+            padding: 16px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+        .logo-placeholder {
+            width: 50px;
+            height: 50px;
+            background: #128c7e;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            border: 3px solid white;
+        }
+        header h1 {
+            font-size: 22px;
+            letter-spacing: 1px;
+        }
+        .subtitle {
+            font-size: 12px;
+            opacity: 0.8;
+            margin-top: 4px;
+        }
+        section {
+            padding: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            margin-top: 16px;
+        }
+        h2 {
+            text-align: center;
+            color: #075e54;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            margin: 8px 0;
+            border-radius: 10px;
+            border: 2px solid #e0e0e0;
+            font-size: 15px;
+            transition: border-color 0.3s;
+        }
+        input:focus {
+            outline: none;
+            border-color: #128c7e;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        button:hover { opacity: 0.9; transform: translateY(-1px); }
+        button:active { transform: scale(0.98); }
+        .btn-primary { background: #128c7e; color: white; }
+        .btn-success { background: #25d366; color: white; }
+        .btn-danger { background: #dc3545; color: white; margin-top: 16px; }
+        .btn-send { 
+            width: auto; 
+            padding: 14px 24px; 
+            margin: 0; 
+            background: #128c7e; 
+            color: white;
+        }
+        #message {
+            text-align: center;
+            padding: 12px;
+            margin-top: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            min-height: 20px;
+        }
+        #message.error { background: #ffebee; color: #c62828; }
+        #message.success { background: #e8f5e9; color: #2e7d32; }
+        #message.info { background: #e3f2fd; color: #1565c0; }
+        .hidden { display: none !important; }
+        #welcome {
+            text-align: center;
+            color: #075e54;
+            margin-bottom: 16px;
+            font-size: 18px;
+        }
+        #chatBox {
+            height: 350px;
+            background: #f5f5f5;
+            border-radius: 12px;
+            padding: 12px;
+            overflow-y: auto;
+            margin-bottom: 12px;
+            border: 1px solid #e0e0e0;
+        }
+        .chat {
+            background: #dcf8c6;
+            padding: 10px 14px;
+            margin: 6px 0;
+            border-radius: 12px 12px 12px 4px;
+            max-width: 85%;
+            word-wrap: break-word;
+            animation: popIn 0.3s ease;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .chat b {
+            color: #075e54;
+            font-size: 13px;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .chat-text { color: #333; font-size: 14px; }
+        .chat-time { 
+            font-size: 11px; 
+            color: #999; 
+            text-align: right; 
+            margin-top: 4px; 
+        }
+        @keyframes popIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .chat-input-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .chat-input-row input {
+            flex: 1;
+            margin: 0;
+        }
+        .loading {
+            text-align: center;
+            color: #128c7e;
+            padding: 40px;
+            font-size: 14px;
+        }
+        .empty-state {
+            text-align: center;
+            color: #128c7e;
+            padding: 40px;
+            font-size: 16px;
+        }
+        .toggle-mode {
+            text-align: center;
+            margin-top: 16px;
+            color: #128c7e;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .toggle-mode:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <div class="logo-placeholder">🏫</div>
+            <div>
+                <h1>Extreme High School</h1>
+                <div class="subtitle">Connect • Learn • Grow</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Login Page -->
+    <section id="loginPage">
+        <div class="card">
+            <h2 id="authTitle">🔐 Login</h2>
+            <input id="email" type="email" placeholder="Email address" autocomplete="email">
+            <input id="password" type="password" placeholder="Password" autocomplete="current-password">
+            <button id="authBtn" class="btn-primary">Login</button>
+            <button id="toggleBtn" class="btn-success">📝 Create New Account</button>
+            <p id="message">Enter your credentials to continue</p>
+        </div>
+    </section>
+
+    <!-- School App (Chat) -->
+    <section id="schoolApp" class="hidden">
+        <div class="card">
+            <h2 id="welcome">👋 Welcome!</h2>
+            <div id="chatBox">
+                <div class="loading">Loading messages...</div>
+            </div>
+            <div class="chat-input-row">
+                <input id="chatMessage" placeholder="Write a message...">
+                <button id="sendBtn" class="btn-send">➤</button>
+            </div>
+            <button id="logoutBtn" class="btn-danger">🚪 Logout</button>
+        </div>
+    </section>
+
+    <script type="module">
+        // Firebase Configuration
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, addDoc, collection, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBMV9Yeg5wdooD5LKLUYXnFOWkQ4HQe5zE",
+            authDomain: "extreme-high-school.firebaseapp.com",
+            projectId: "extreme-high-school",
+            storageBucket: "extreme-high-school.firebasestorage.app",
+            messagingSenderId: "291070434806",
+            appId: "1:291070434806:web:b8cd3b6ed4acba9362bbd7"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // DOM Elements
+        const loginPage = document.getElementById("loginPage");
+        const schoolApp = document.getElementById("schoolApp");
+        const emailInput = document.getElementById("email");
+        const passwordInput = document.getElementById("password");
+        const messageEl = document.getElementById("message");
+        const chatBox = document.getElementById("chatBox");
+        const chatMessage = document.getElementById("chatMessage");
+        const authBtn = document.getElementById("authBtn");
+        const toggleBtn = document.getElementById("toggleBtn");
+        const authTitle = document.getElementById("authTitle");
+        let currentUser = null;
+        let isSignUpMode = false;
+
+        // Toggle between Login and Sign Up
+        toggleBtn.addEventListener("click", () => {
+            isSignUpMode = !isSignUpMode;
+            if (isSignUpMode) {
+                authTitle.textContent = "📝 Sign Up";
+                authBtn.textContent = "Create Account";
+                toggleBtn.textContent = "🔐 Already have an account? Login";
+                messageEl.textContent = "Create a new account";
+            } else {
+                authTitle.textContent = "🔐 Login";
+                authBtn.textContent = "Login";
+                toggleBtn.textContent = "📝 Create New Account";
+                messageEl.textContent = "Enter your credentials to continue";
+            }
+            messageEl.className = "";
+        });
+
+        // Auth Button (Login or Sign Up)
+        authBtn.addEventListener("click", async () => {
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+            
+            if (!email || !password) {
+                showMessage("❌ Please enter email and password", "error");
+                return;
+            }
+            
+            if (password.length < 6) {
+                showMessage("❌ Password must be at least 6 characters", "error");
+                return;
+            }
+            
+            showMessage("⏳ Please wait...", "info");
+            
+            try {
+                if (isSignUpMode) {
+                    // Sign Up
+                    const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                    await setDoc(doc(db, "users", userCredential.user.uid), {
+                        email: userCredential.user.email,
+                        role: "student",
+                        createdAt: Date.now()
+                    });
+                    showMessage("✅ Account created! Welcome!", "success");
+                } else {
+                    // Login
+                    await signInWithEmailAndPassword(auth, email, password);
+                    showMessage("✅ Welcome back!", "success");
+                }
+            } catch (error) {
+                let errorMsg = error.message;
+                // Make error messages user-friendly
+                if (error.code === "auth/user-not-found") errorMsg = "User not found. Please sign up first.";
+                if (error.code === "auth/wrong-password") errorMsg = "Wrong password. Please try again.";
+                if (error.code === "auth/email-already-in-use") errorMsg = "Email already exists. Please login.";
+                if (error.code === "auth/invalid-email") errorMsg = "Invalid email address.";
+                if (error.code === "auth/too-many-requests") errorMsg = "Too many attempts. Please try later.";
+                showMessage("❌ " + errorMsg, "error");
+            }
+        });
+
+        // Auth State Listener
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                currentUser = user;
+                loginPage.classList.add("hidden");
+                schoolApp.classList.remove("hidden");
+                document.getElementById("welcome").textContent = "👋 Welcome, " + user.email.split("@")[0] + "!";
+                loadMessages();
+            } else {
+                currentUser = null;
+                loginPage.classList.remove("hidden");
+                schoolApp.classList.add("hidden");
+                showMessage("Enter your credentials to continue", "");
+            }
+        });
+
+        // Send Message
+        document.getElementById("sendBtn").addEventListener("click", async () => {
+            const text = chatMessage.value.trim();
+            if (!text) return;
+            if (!currentUser) {
+                showMessage("Please login first!", "error");
+                return;
+            }
+            
+            try {
+                await addDoc(collection(db, "messages"), {
+                    text: text,
+                    user: currentUser.email,
+                    time: Date.now()
+                });
+                chatMessage.value = "";
+            } catch (error) {
+                showMessage("❌ Could not send: " + error.message, "error");
+            }
+        });
+
+        // Enter key to send
+        chatMessage.addEventListener("keypress", (e) => {
+            if (e.key === "Enter") document.getElementById("sendBtn").click();
+        });
+
+        // Load Messages
+        function loadMessages() {
+            const q = query(collection(db, "messages"), orderBy("time"));
+            
+            onSnapshot(q, (snapshot) => {
+                chatBox.innerHTML = "";
+                
+                if (snapshot.empty) {
+                    chatBox.innerHTML = '<div class="empty-state">💬 No messages yet.<br>Be the first to send one!</div>';
+                    return;
+                }
+                
+                snapshot.forEach((item) => {
+                    const data = item.data();
+                    const time = data.time ? new Date(data.time).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) : '';
+                    
+                    const chatDiv = document.createElement("div");
+                    chatDiv.className = "chat";
+                    chatDiv.innerHTML = `
+                        <b>${data.user || 'Anonymous'}</b>
+                        <div class="chat-text">${escapeHtml(data.text)}</div>
+                        <div class="chat-time">${time}</div>
+                    `;
+                    chatBox.appendChild(chatDiv);
+                });
+                
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }, (error) => {
+                console.error("Error:", error);
+                chatBox.innerHTML = '<div class="loading" style="color:#dc3545;">⚠️ Error loading messages. Check Firestore rules.</div>';
+            });
+        }
+
+        // Logout
+        document.getElementById("logoutBtn").addEventListener("click", () => {
+            signOut(auth).catch((error) => {
+                showMessage("❌ " + error.message, "error");
+            });
+        });
+
+        // Helper functions
+        function showMessage(text, type) {
+            messageEl.textContent = text;
+            messageEl.className = type;
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement("div");
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>'''
+
+# Save the file
+with open('/mnt/agents/output/extreme-high-school-final.html', 'w', encoding='utf-8') as f:
+    f.write(final_html)
+
+print("✅ Final version created!")
+print(f"📁 File: extreme-high-school-final.html")
+print(f"📊 Size: {len(final_html):,} characters")
